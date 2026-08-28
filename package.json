@@ -1,0 +1,72 @@
+{
+  "name": "phd-tracker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "description": "Local desktop tracker for PhD and job applications — one YAML file, git-synced",
+  "author": "Mahmoud",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "app": "concurrently -k -n vite,electron -c gray,cyan \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron --no-sandbox .\"",
+    "app:build": "vite build && electron-builder",
+    "app:dir": "vite build && electron-builder --dir"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.2.4",
+    "cross-env": "^10.1.0",
+    "electron": "^41.7.1",
+    "electron-builder": "^26.15.3",
+    "vite": "^5.4.11",
+    "wait-on": "^9.1.0"
+  },
+  "build": {
+    "appId": "app.phdtrack.desktop",
+    "productName": "Vector",
+    "files": [
+      "dist/**",
+      "electron/**"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "icon": "build/icon.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "executableName": "vector",
+    "fileAssociations": [
+      {
+        "ext": "yaml",
+        "name": "Vector project",
+        "description": "Vector application tracker",
+        "role": "Editor"
+      },
+      {
+        "ext": "yml",
+        "name": "Vector project",
+        "description": "Vector application tracker",
+        "role": "Editor"
+      }
+    ]
+  }
+}

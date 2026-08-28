@@ -1,0 +1,14 @@
+# dependencies / build output
+node_modules
+dist
+release
+
+# personal data — kept local, never published
+src/data/labs.yaml
+
+
+# editor / OS cruft
+.DS_Store
+*.log
+.vscode/
+.idea/

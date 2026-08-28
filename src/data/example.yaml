@@ -1,0 +1,112 @@
+# ─────────────────────────────────────────────────────────────
+#  Vector — example data file
+#
+#  This is a small sample so the app has something to show on first run.
+#  Point Vector at your own file (File → Open project) or edit this in place.
+#  It is the single source of truth: edit here or in the app; every change is
+#  a small, readable diff.
+#
+#  SCHEMA
+#  ------
+#  Two tracks share one model. Omit `track` (or track: phd) for a PhD position;
+#  use `track: job` for an industry role — jobs keep their positions under
+#  `roles:` instead of `groups:`, and each role may add salary / mode
+#  (remote|hybrid|onsite) / seniority / source.
+#
+#  - name:        Institution or company name              (required)
+#    track:       phd | job                     (optional, default phd)
+#    country:     Two-letter code, e.g. NL DE UK US CH …
+#    city:        City
+#    url:         Website
+#    tier:        1 = apply seriously, 2 = parallel, 3 = opportunistic
+#    fit:         Your gut rating, 1–5
+#    contract:    salary | stipend | unknown
+#    counts_pr:   true | false | unknown
+#    fields:      [free-form tags]
+#    programme:                                           (optional)
+#      type:      structured | rolling
+#      deadline:  YYYY-MM-DD   (omit for rolling)
+#      confirmed: true once you verified it on their site
+#    groups:                                              (PhD positions)
+#      - pi:          Group leader
+#        focus:       Short description
+#        status:      not-contacted | emailed | replied | applied |
+#                     interview | offer | rejected | archived
+#        last_contact: YYYY-MM-DD
+#        next_action:  What you owe them
+#        due:          YYYY-MM-DD  (shows on the deadline track)
+#        draft:        Your email draft (editable in the app)
+#        notes:        Anything
+#    roles:                                               (job positions)
+#      - title:       Role title
+#        salary:      e.g. 90–110k
+#        mode:        remote | hybrid | onsite
+#        seniority:   junior | mid | senior | …
+#        source:      Where you found it
+#        status: …    (same set as groups)
+# ─────────────────────────────────────────────────────────────
+
+institutions:
+  - name: Example Research Institute
+    country: NL
+    city: Amsterdam
+    url: https://example.org
+    tier: 1
+    fit: 5
+    contract: salary
+    counts_pr: true
+    fields: [genomics, workflows]
+    programme:
+      type: rolling
+    groups:
+      - pi: Dr. A. Researcher
+        focus: Reproducible genomics pipelines
+        status: emailed
+        last_contact: 2027-01-10
+        next_action: Follow up about spring openings
+        notes: Strong fit — good first target.
+
+  - name: Structured Doctoral Programme
+    country: DE
+    city: Heidelberg
+    tier: 1
+    fit: 4
+    contract: salary
+    counts_pr: true
+    fields: [methods]
+    programme:
+      type: structured
+      deadline: 2027-03-15
+      confirmed: false
+
+  - name: Rolling Vacancy University
+    country: SE
+    city: Stockholm
+    tier: 2
+    fit: 3
+    contract: salary
+    counts_pr: true
+    fields: [health-data]
+    programme:
+      type: rolling
+
+  - name: Example BioTech
+    track: job
+    country: CH
+    city: Basel
+    url: https://example.com
+    tier: 2
+    fit: 4
+    contract: salary
+    counts_pr: true
+    fields: [genomics, engineering]
+    roles:
+      - title: Bioinformatics Engineer
+        focus: Clinical genomics platform
+        salary: 90–110k
+        mode: hybrid
+        seniority: mid
+        source: https://example.com/careers
+        status: applied
+        next_action: Follow up with the recruiter
+        due: 2027-02-20
